@@ -8,6 +8,20 @@
       "when": 1795964530410,
       "tag": "0000_admin_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795964828765,
+      "tag": "0001_tighten_public_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795964836985,
+      "tag": "0002_split_settings_read_policy",
+      "breakpoints": true
     }
   ]
 }
