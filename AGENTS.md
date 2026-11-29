@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Farmacia Cendal)
+- Editable content (contact, hours, services, articles, photos, notices) lives in Lovable Cloud tables and is read via src/lib/content.functions.ts (publishable server client); the admin panel at /admin writes through the browser client under RLS. Why: the pharmacy edits content without code.
+- Admin role is granted only by the DB trigger grant_pharmacy_admin for the pharmacy email; roles live in user_roles. Why: no role escalation from the client.
+- site-photos bucket is private (workspace blocks public buckets); photos store a 10-year signed URL. Why: public buckets are not allowed.
+- Google reviews come from Places API (New) server-side with secret GOOGLE_API_KEY (src/lib/google.server.ts). Why: key stays server-only.
+- Instagram posts are hand-picked embed URLs in src/lib/site.ts. Why: no Instagram API access.
