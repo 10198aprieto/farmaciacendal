@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { NoticeBar } from "@/components/site/NoticeBar";
+import { CookieConsent } from "@/components/site/CookieConsent";
 import { Toaster } from "@/components/ui/sonner";
 import { contentQuery } from "@/lib/content.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -150,6 +151,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <Toaster />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }

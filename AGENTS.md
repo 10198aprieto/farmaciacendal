@@ -35,3 +35,4 @@ use the editor.
 - site-photos bucket is private (workspace blocks public buckets); photos store a 10-year signed URL. Why: public buckets are not allowed.
 - Google reviews come from Places API (New) server-side with secret GOOGLE_API_KEY (src/lib/google.server.ts). Why: key stays server-only.
 - Instagram posts are hand-picked embed URLs in src/lib/site.ts. Why: no Instagram API access.
+- Analytics: Firebase/Google Analytics loads only after cookie consent (src/components/site/CookieConsent.tsx). Why: GDPR in Spain.
