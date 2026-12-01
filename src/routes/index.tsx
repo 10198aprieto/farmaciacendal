@@ -24,7 +24,7 @@ function Index() {
     <>
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-          <div>
+          <div className="entrance">
             <p className="inline-flex items-center gap-2 rounded-full bg-sage-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               <MapPin className="h-3.5 w-3.5" /> La Flecha · Arroyo de la Encomienda
             </p>
@@ -46,7 +46,7 @@ function Index() {
               <Phone className="h-4 w-4" /> Llámanos: <strong className="text-foreground">{contact.phone}</strong>
             </a>
           </div>
-          <div className="relative">
+          <Reveal className="photo-entrance relative" delay={120}>
             <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-sage-soft" aria-hidden />
             <img src={hero.url} alt="Fachada y entrada de Farmacia Cendal" fetchPriority="high" width={1447} height={1087} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
             {hours[0] && (
@@ -55,7 +55,7 @@ function Index() {
                 <p className="font-display text-lg text-primary">{hours[0].time}</p>
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,7 +100,7 @@ function Index() {
       <InstagramSection />
 
       <section className="px-5 pb-24">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[2rem] bg-primary px-8 py-12 text-primary-foreground md:flex-row md:items-center md:px-14">
+        <Reveal className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[2rem] bg-primary px-8 py-12 text-primary-foreground md:flex-row md:items-center md:px-14">
           <div>
             <h2 className="text-3xl md:text-4xl">¿Tienes alguna duda?</h2>
             <p className="mt-2 text-primary-foreground/80">Llámanos o pásate por la farmacia, estaremos encantados de ayudarte.</p>
@@ -109,7 +109,7 @@ function Index() {
             <a href={phoneHref(contact.phone)} className="inline-flex items-center gap-2 rounded-full bg-card px-6 py-3 font-semibold text-primary transition-transform hover:-translate-y-0.5"><Phone className="h-4 w-4" /> {contact.phone}</a>
             <Link to="/contacto" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/40 px-6 py-3 font-semibold hover:bg-primary-foreground/10">Contacto</Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

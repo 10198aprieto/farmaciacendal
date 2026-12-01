@@ -21,7 +21,7 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="rounded-full px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary" activeProps={{ className: "text-primary bg-secondary" }}>
+            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="nav-motion rounded-full px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary" activeProps={{ className: "text-primary bg-secondary" }}>
               {n.label}
             </Link>
           ))}
@@ -36,7 +36,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border bg-background px-5 pb-6 lg:hidden" aria-label="Móvil">
+        <nav className="mobile-menu-entrance border-t border-border bg-background px-5 pb-6 lg:hidden" aria-label="Móvil">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block border-b border-border py-3 font-medium">
               {n.label}
