@@ -22,6 +22,13 @@
       "when": 1795964836985,
       "tag": "0002_split_settings_read_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796147128713,
+      "tag": "0003_allow_verified_test_administrator",
+      "breakpoints": true
     }
   ]
 }
