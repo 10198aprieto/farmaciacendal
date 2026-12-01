@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Phone, ShieldCheck, Smile, HeartPulse } from "lucide-react";
-import hero from "@/assets/hero-farmacia.jpg";
+import hero from "@/assets/fachada-farmacia-cendal.png.asset.json";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { site } from "@/lib/site";
 import { contentQuery } from "@/lib/content.functions";
@@ -48,7 +48,7 @@ function Index() {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-sage-soft" aria-hidden />
-            <img src={hero} alt="Farmacéutica atendiendo a una clienta en el mostrador (imagen ilustrativa)" fetchPriority="high" width={1672} height={940} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
+            <img src={hero.url} alt="Fachada y entrada de Farmacia Cendal" fetchPriority="high" width={397} height={298} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
             {hours[0] && (
               <div className="absolute -bottom-6 left-6 rounded-2xl bg-card px-5 py-4 shadow-soft">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">{hours[0].day}</p>
