@@ -111,6 +111,7 @@ export type Database = {
           id: string
           path: string | null
           position: number
+          published: boolean
           url: string
         }
         ComputedFields: never
@@ -120,6 +121,7 @@ export type Database = {
           id?: string
           path?: string | null
           position?: number
+          published?: boolean
           url: string
         }
         Update: {
@@ -128,6 +130,7 @@ export type Database = {
           id?: string
           path?: string | null
           position?: number
+          published?: boolean
           url?: string
         }
         Relationships: []

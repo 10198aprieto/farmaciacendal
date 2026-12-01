@@ -29,6 +29,13 @@
       "when": 1796147128713,
       "tag": "0003_allow_verified_test_administrator",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796148039358,
+      "tag": "0004_photos_visibility",
+      "breakpoints": true
     }
   ]
 }
