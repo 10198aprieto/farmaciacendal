@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules (Farmacia Cendal)
+
 - Editable content (contact, hours, services, articles, photos, notices) lives in Lovable Cloud tables and is read via src/lib/content.functions.ts (publishable server client); the admin panel at /admin writes through the browser client under RLS. Why: the pharmacy edits content without code.
 - Admin roles are granted by grant_pharmacy_admin only for verified allowlisted emails; roles live in user_roles, and passwords stay exclusively in Auth, never mirrored into project secrets. Why: prevent role escalation and avoid retaining plaintext credentials.
 - Administrator email secrets are deployment reference values, not login credentials or the database trigger's configuration. Why: domain or hosting changes must not silently alter authorization.

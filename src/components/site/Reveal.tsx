@@ -1,6 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -9,7 +17,9 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
     if (preference.matches || !("IntersectionObserver" in window)) return;
     el.classList.add("reveal-ready");
     const show = () => el.classList.add("is-visible");
-    const onPreference = () => { if (preference.matches) show(); };
+    const onPreference = () => {
+      if (preference.matches) show();
+    };
     preference.addEventListener("change", onPreference);
     const io = new IntersectionObserver(
       ([e]) => {

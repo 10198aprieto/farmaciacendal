@@ -9,7 +9,8 @@ export function NoticeBar() {
   return (
     <div className="bg-deep px-5 py-2.5 text-center text-sm text-deep-foreground">
       <Megaphone className="mr-2 inline h-4 w-4 text-accent" />
-      <strong className="font-semibold">{n.title}</strong>{n.body && <span className="text-deep-foreground/80"> — {n.body}</span>}
+      <strong className="font-semibold">{n.title}</strong>
+      {n.body && <span className="text-deep-foreground/80"> — {n.body}</span>}
     </div>
   );
 }

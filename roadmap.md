@@ -1,4 +1,5 @@
 # Roadmap
+
 - [ ] Desplegar en Vercel: guía y acceso con Google ya preparados (DEPLOY-VERCEL.md); falta que la farmacia cree el proyecto en Vercel y autorice las direcciones en Auth settings.
 - [x] Autorizar administrador de prueba y guardar correos de configuración sin duplicar contraseñas.
 - [x] Reseñas de Google también en formato banner bajo la portada.
