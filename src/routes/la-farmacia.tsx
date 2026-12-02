@@ -22,7 +22,7 @@ function Page() {
   const { photos } = useSuspenseQuery(contentQuery).data;
   return (
     <>
-      <PageHero eyebrow="La farmacia" title="Una farmacia cercana, hecha para cuidarte" text="En Farmacia Cendal, en La Flecha, trabajamos cada día para que te sientas escuchado y bien atendido." />
+      <PageHero eyebrow="La farmacia" title="Una farmacia cercana, hecha para cuidarte" text="En Farmacia Cendal, trabajamos cada día para que te sientas escuchado y bien atendido." />
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:grid-cols-2">
           {values.map((v, i) => (
