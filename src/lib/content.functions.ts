@@ -25,14 +25,23 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(async ()
   };
 });
 
-export const contentQuery = queryOptions({ queryKey: ["site-content"], queryFn: () => getSiteContent(), staleTime: 60_000 });
+export const contentQuery = queryOptions({
+  queryKey: ["site-content"],
+  queryFn: () => getSiteContent(),
+  staleTime: 60_000,
+});
 
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ slug: z.string().max(200) }).parse(d))
   .handler(async ({ data }) => {
-    const { data: a } = await publicClient().from("articles").select("slug,category,title,excerpt,body,image_url").eq("slug", data.slug).maybeSingle();
+    const { data: a } = await publicClient()
+      .from("articles")
+      .select("slug,category,title,excerpt,body,image_url")
+      .eq("slug", data.slug)
+      .maybeSingle();
     if (!a) throw notFound();
     return a;
   });
 
-export const articleQuery = (slug: string) => queryOptions({ queryKey: ["article", slug], queryFn: () => getArticle({ data: { slug } }) });
+export const articleQuery = (slug: string) =>
+  queryOptions({ queryKey: ["article", slug], queryFn: () => getArticle({ data: { slug } }) });

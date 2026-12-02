@@ -5,7 +5,10 @@ export function Stars({ n, size = "md" }: { n: number; size?: "sm" | "md" }) {
   return (
     <div className="flex gap-0.5" role="img" aria-label={`${n} de 5 estrellas`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} className={`${cls} ${i <= Math.round(n) ? "fill-accent text-accent" : "text-border"}`} />
+        <Star
+          key={i}
+          className={`${cls} ${i <= Math.round(n) ? "fill-accent text-accent" : "text-border"}`}
+        />
       ))}
     </div>
   );

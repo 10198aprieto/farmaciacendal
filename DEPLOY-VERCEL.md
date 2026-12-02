@@ -30,13 +30,13 @@ estos dos:
 Añádelas en Vercel → Project → Settings → Environment Variables (Production) y
 vuelve a desplegar.
 
-| Variable | Valor | Para qué |
-| --- | --- | --- |
-| `VITE_SUPABASE_URL` | `https://c--31474cd0-87c0-41d1-8bd3-482ea1093c63-prod.lovable.cloud` | El navegador habla con la base de datos |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_w1Hcqp5BRQArvqHcK6qLWg_Q85CypVm` | Clave pública del navegador |
-| `SUPABASE_URL` | el mismo valor de arriba | El servidor habla con la base de datos |
-| `SUPABASE_PUBLISHABLE_KEY` | el mismo valor de arriba | Clave pública del servidor |
-| `GOOGLE_API_KEY` | la clave secreta de Google Places | Reseñas de Google en la portada |
+| Variable                        | Valor                                                                | Para qué                                |
+| ------------------------------- | -------------------------------------------------------------------- | --------------------------------------- |
+| `VITE_SUPABASE_URL`             | `https://c--31474cd0-87c0-41d1-8bd3-482ea1093c63-prod.lovable.cloud` | El navegador habla con la base de datos |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_w1Hcqp5BRQArvqHcK6qLWg_Q85CypVm`                     | Clave pública del navegador             |
+| `SUPABASE_URL`                  | el mismo valor de arriba                                             | El servidor habla con la base de datos  |
+| `SUPABASE_PUBLISHABLE_KEY`      | el mismo valor de arriba                                             | Clave pública del servidor              |
+| `GOOGLE_API_KEY`                | la clave secreta de Google Places                                    | Reseñas de Google en la portada         |
 
 `GOOGLE_API_KEY` es secreta: cópiala de Lovable → Project settings → Secrets, no
 la subas al repositorio.

@@ -13,7 +13,10 @@ let started = false;
 export async function startAnalytics() {
   if (started || typeof window === "undefined") return;
   started = true;
-  const [{ initializeApp }, { getAnalytics, isSupported }] = await Promise.all([import("firebase/app"), import("firebase/analytics")]);
+  const [{ initializeApp }, { getAnalytics, isSupported }] = await Promise.all([
+    import("firebase/app"),
+    import("firebase/analytics"),
+  ]);
   if (!(await isSupported())) return;
   getAnalytics(initializeApp(firebaseConfig));
 }
