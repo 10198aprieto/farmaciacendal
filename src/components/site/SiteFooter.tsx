@@ -5,6 +5,7 @@ import { nav, site } from "@/lib/site";
 import { contentQuery } from "@/lib/content.functions";
 import { phoneHref } from "@/lib/content";
 import logo from "@/assets/logo.jpg.asset.json";
+import { publicAssetUrl } from "@/lib/assets";
 
 export function SiteFooter() {
   const { contact, hours } = useSuspenseQuery(contentQuery).data;
@@ -13,7 +14,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4">
         <div>
           <div className="h-24 w-48 overflow-hidden rounded-2xl bg-card">
-            <img src={logo.url} alt="Farmacia Cendal" loading="lazy" className="h-full w-full scale-[1.6] object-contain" />
+            <img src={publicAssetUrl(logo.url)} alt="Farmacia Cendal" loading="lazy" className="h-full w-full scale-[1.6] object-contain" />
           </div>
           <p className="mt-4 text-sm text-deep-foreground/70">Tu farmacia de confianza en La Flecha, Arroyo de la Encomienda.</p>
           <a href={site.instagram} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm hover:text-accent">

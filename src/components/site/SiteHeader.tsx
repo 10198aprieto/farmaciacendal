@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, MapPin } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import logo from "@/assets/logo.jpg.asset.json";
+import { publicAssetUrl } from "@/lib/assets";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -17,7 +18,7 @@ export function SiteHeader() {
     <header className={`sticky top-0 z-50 border-b transition-all ${scrolled ? "border-border bg-background/90 shadow-soft backdrop-blur-md" : "border-transparent bg-background"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5">
         <Link to="/" className="block h-16 w-44 shrink-0 overflow-hidden" aria-label="Farmacia Cendal, inicio">
-          <img src={logo.url} alt="Farmacia Cendal" className="h-full w-full scale-[1.9] object-contain mix-blend-multiply" />
+          <img src={publicAssetUrl(logo.url)} alt="Farmacia Cendal" className="h-full w-full scale-[1.9] object-contain mix-blend-multiply" />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {nav.map((n) => (

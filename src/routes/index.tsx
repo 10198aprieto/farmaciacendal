@@ -12,6 +12,7 @@ import { ServiceCards } from "@/components/site/ServiceCards";
 import { Reviews } from "@/components/site/Reviews";
 import { ReviewBanner } from "@/components/site/ReviewBanner";
 import { InstagramSection } from "@/components/site/InstagramSection";
+import { publicAssetUrl } from "@/lib/assets";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Farmacia Cendal | Farmacia en Arroyo de la Encomienda y La Flecha", "Tu farmacia de confianza en La Flecha, Arroyo de la Encomienda (Valladolid). Atención farmacéutica cercana y personalizada."),
@@ -49,7 +50,7 @@ function Index() {
           </div>
           <Reveal className="photo-entrance relative" delay={120}>
             <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-sage-soft" aria-hidden />
-            <img src={hero.url} alt="Fachada y entrada de Farmacia Cendal" fetchPriority="high" width={1447} height={1087} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
+            <img src={publicAssetUrl(hero.url)} alt="Fachada y entrada de Farmacia Cendal" fetchPriority="high" width={1447} height={1087} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
             {hours[0] && (
               <div className="absolute -bottom-6 left-6 rounded-2xl bg-card px-5 py-4 shadow-soft">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">{hours[0].day}</p>
