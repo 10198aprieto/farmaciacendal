@@ -37,4 +37,6 @@ use the editor.
 - Google reviews come from Places API (New) server-side with secret GOOGLE_API_KEY (src/lib/google.server.ts). Why: key stays server-only.
 - Instagram posts are hand-picked embed URLs in src/lib/site.ts. Why: no Instagram API access.
 - Analytics: Firebase/Google Analytics loads only after cookie consent (src/components/site/CookieConsent.tsx). Why: GDPR in Spain.
+- External hosting (Vercel) builds from the same code: nitro auto-detects the host, so vite.config.ts must not force a preset, and DEPLOY-VERCEL.md keeps the exact settings and environment variables. Why: a forced cloudflare preset breaks non-Lovable hosts.
+- Google sign-in goes through Lovable's OAuth broker, which needs an absolute URL when the app is served outside Lovable domains (src/lib/google-auth.ts); Supabase's own Google endpoint cannot be used because the provider holds no OAuth secret of its own. Why: the button must keep working on Vercel and on the pharmacy's own domain.
 - Public motion uses CSS entrances and the shared IntersectionObserver Reveal, with visible SSR content and reduced-motion overrides; any auto-scrolling strip must pause on hover/focus and stop under reduced-motion. Why: keep animations lightweight, accessible, and independent of content administration.

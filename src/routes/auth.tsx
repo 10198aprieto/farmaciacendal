@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
+import { signInWithGoogle } from "@/lib/google-auth";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
@@ -26,7 +26,7 @@ function AuthPage() {
   }, [navigate]);
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
+    const r = await signInWithGoogle();
     if (r.error) return setMsg("No se pudo iniciar sesión con Google.");
     if (r.redirected) return;
     navigate({ to: "/admin" });

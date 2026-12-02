@@ -6,6 +6,9 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://farmaciacendal.lovable.app
 
+¿Quieres publicarla además en Vercel o en tu propio dominio? Los pasos están en
+[DEPLOY-VERCEL.md](DEPLOY-VERCEL.md).
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/576976b5-6015-447f-b41b-420e41234250).
