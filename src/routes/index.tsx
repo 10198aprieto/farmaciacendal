@@ -10,6 +10,7 @@ import { reviewsQuery } from "@/lib/google.functions";
 import { Reveal } from "@/components/site/Reveal";
 import { ServiceCards } from "@/components/site/ServiceCards";
 import { Reviews } from "@/components/site/Reviews";
+import { ReviewBanner } from "@/components/site/ReviewBanner";
 import { InstagramSection } from "@/components/site/InstagramSection";
 
 export const Route = createFileRoute("/")({
@@ -58,6 +59,8 @@ function Index() {
           </Reveal>
         </div>
       </section>
+
+      <ReviewBanner />
 
       <section className="bg-beige/60 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2">

@@ -1,17 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Star } from "lucide-react";
 import { reviewsQuery } from "@/lib/google.functions";
 import { Reveal } from "./Reveal";
-
-function Stars({ n }: { n: number }) {
-  return (
-    <div className="flex gap-0.5" aria-label={`${n} de 5 estrellas`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} className={`h-4 w-4 ${i <= Math.round(n) ? "fill-accent text-accent" : "text-border"}`} />
-      ))}
-    </div>
-  );
-}
+import { Stars } from "./Stars";
 
 export function Reviews() {
   const { data } = useSuspenseQuery(reviewsQuery);

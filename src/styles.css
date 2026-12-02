@@ -194,6 +194,22 @@
 .entrance > :nth-child(5) { animation-delay: 360ms; }
 .photo-entrance { animation: entrance 1s 160ms cubic-bezier(.22,1,.36,1) both; }
 .photo-entrance img { transition: filter .5s ease; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.review-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.review-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.review-banner:is(:hover, :focus-within) .review-marquee-track { animation-play-state: paused; }
 .mobile-menu-entrance { animation: menu-entrance .25s ease both; }
 #contenido :is(a.inline-flex, button) {
   transition-property: transform, background-color, color, border-color, box-shadow;
@@ -223,5 +239,7 @@
   .entrance > *, .photo-entrance, .mobile-menu-entrance { animation: none; }
   #contenido *, header * { transition-duration: 0s !important; animation-duration: 0s !important; }
   #contenido :is(a.inline-flex, button), #contenido a.inline-flex > svg, #contenido .group > div:first-child > svg { transform: none !important; translate: none !important; }
+  .review-marquee-track { animation: none; }
+  .review-marquee { overflow-x: auto; }
   html { scroll-behavior: auto; }
 }
