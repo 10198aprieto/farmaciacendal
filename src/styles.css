@@ -211,6 +211,14 @@
 }
 .review-banner:is(:hover, :focus-within) .review-marquee-track { animation-play-state: paused; }
 .mobile-menu-entrance { animation: menu-entrance .25s ease both; }
+.holiday-greeting { animation: menu-entrance .6s ease both; }
+@keyframes holiday-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg) translateY(-2px); }
+}
+.holiday-decoration { animation: holiday-sway 3s ease-in-out infinite; }
+.holiday-decoration:last-child { animation-delay: .6s; }
+.holiday-greeting:hover .holiday-decoration { animation-play-state: paused; }
 #contenido :is(a.inline-flex, button) {
   transition-property: transform, background-color, color, border-color, box-shadow;
   transition-duration: 220ms;
@@ -235,6 +243,7 @@
   #contenido .group > div:first-child > svg { transition: transform .3s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .holiday-greeting, .holiday-decoration { animation: none; }
   .reveal.reveal-ready { opacity: 1; transform: none; transition: none; }
   .entrance > *, .photo-entrance, .mobile-menu-entrance { animation: none; }
   #contenido *, header * { transition-duration: 0s !important; animation-duration: 0s !important; }

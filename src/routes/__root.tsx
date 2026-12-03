@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { NoticeBar } from "@/components/site/NoticeBar";
+import { HolidayGreeting } from "@/components/site/HolidayGreeting";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { Toaster } from "@/components/ui/sonner";
 import { contentQuery } from "@/lib/content.functions";
@@ -145,6 +146,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-card focus:p-3">Saltar al contenido</a>
       <NoticeBar />
+      <HolidayGreeting />
       <SiteHeader />
       <main id="contenido">
         <Outlet />
